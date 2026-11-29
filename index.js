@@ -140,10 +140,14 @@ if (interaction.commandName === 'delete_after') {
 
 
 const statuses = [
-    '👋 Bienvenue sur Stellwerksim!',
-    '❔ Besoin d\'aide? allez dans la section Tuto.',
-    '💖 Vous aimez STS? Vous pouvez faire en don pour soutenir le projet!',
-    '🎮 Avez-vous testé le nouveau système de PS & FS?',
+  '👋 Bienvenue sur Stellwerksim!',
+  '❔ Besoin d\'aide? allez dans la section Tuto.',
+  '💖 Vous aimez STS? Vous pouvez faire en don pour soutenir le projet!',
+  '🎮 Avez-vous testé le nouveau système de PS & FS?',
+  '🤔 Quel est votre poste préféré?',
+  '✅ Stellwerksim est de retour!',
+  '🕑 Depuis quand jouez vous?',
+  '👾 Vous lisez actuellement ce texte..',
 ];
 // aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 client.once('clientReady', () => {
