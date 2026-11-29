@@ -20,7 +20,7 @@ function buildPanelEmbed(panel) {
     .setAuthor({
       name: 'Stellwerksim',
       iconURL: config.AUTHOR_ID,
-      url: 'https://stellwerksim.de/',
+      url: 'https://www.stellwerksim.de/',
     })
     .setDescription('> ***Veuillez lire les règles avant d\'utiliser le panel!*** \n > __Tout non-respect sera sanctionné.__')
     .setFooter({
