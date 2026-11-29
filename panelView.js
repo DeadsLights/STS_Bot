@@ -8,7 +8,7 @@ const config = require('./config');
 
 function formatList(entries) {
   if (!entries || entries.length === 0) {
-    return '*<:sncf:1523065343952818206> Aucun aiguilleurs en service*';
+    return '*<:sncf:1576531814518886431> Aucun aiguilleurs en service*';
   }
   return entries.map((e) => `• ${e.username} \`${e.gare}\``).join('\n');
 }
