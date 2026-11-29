@@ -74,7 +74,7 @@ if (interaction.commandName === 'delete_after') {
 
         if (!interaction.member.permissions.has(PermissionFlagsBits.ManageMessages)) {
             return interaction.reply({
-                content: "> <:cross:1523326615113961483> Tu n'as pas les permissions. ",
+                content: "> <:no:1576531810408599672> Tu n'as pas les permissions. ",
                 flags: MessageFlags.Ephemeral
             });
         }
@@ -115,7 +115,7 @@ if (interaction.commandName === 'delete_after') {
                 }
             };
 
-            await interaction.editReply(`> <a:tick:1523325573680594966> ${deletedCount} messages deleted.`);
+            await interaction.editReply(`> <a:oui:1576531808437145680> ${deletedCount} messages deleted.`);
 
             const logChannel = interaction.guild.channels.cache.get(LOG_CHANNEL_ID);
 
@@ -129,7 +129,7 @@ if (interaction.commandName === 'delete_after') {
             console.error(error);
 
             await interaction.editReply(
-                "> <:cross:1523326615113961483> Je n'arrive pas à supprimer ces messages, ils doivent avoir plus de 28 jour. Sinon, envoi un message à `deadslights`"
+                "> <:no:1576531810408599672> Je n'arrive pas à supprimer ces messages, ils doivent avoir plus de 28 jour. Sinon, envoi un message à `deadslights`"
             );
         }
 
@@ -257,7 +257,7 @@ client.on('messageCreate', async (message) => {
     if (!hasAllowedRole(message.member)) {
       return replyEphemeralLike(
         message,
-        "> <:cross:1523326615113961483> Tu n'as pas la permission d'utiliser cette commande.",
+        "> <:no:1576531810408599672> Tu n'as pas la permission d'utiliser cette commande.",
       );
     }
  
@@ -280,7 +280,7 @@ client.on('messageCreate', async (message) => {
     if (!hasAllowedRole(message.member)) {
       return replyEphemeralLike(
         message,
-        "> <:cross:1523326615113961483> Tu n'as pas la permission d'utiliser cette commande.",
+        "> <:no:1576531810408599672> Tu n'as pas la permission d'utiliser cette commande.",
       );
     }
  
@@ -298,7 +298,7 @@ client.on('messageCreate', async (message) => {
     if (!panelId) {
       return replyEphemeralLike(
         message,
-        "> <:cross:1523326615113961483> Aucun panel actif n'a été trouvé dans ce salon.",
+        "> <:no:1576531810408599672> Aucun panel actif n'a été trouvé dans ce salon.",
       );
     }
  
@@ -306,19 +306,19 @@ client.on('messageCreate', async (message) => {
     if (!removed) {
       return replyEphemeralLike(
         message,
-        "> <:cross:1523326615113961483> Cet utilisateur n'était présent dans aucune instance du panel.",
+        "> <:no:1576531810408599672> Cet utilisateur n'était présent dans aucune instance du panel.",
       );
     }
  
     await refreshPanelMessage(message.guild, panelId);
-    return replyEphemeralLike(message, '> <a:tick:1523325573680594966> Utilisateur retiré du panel.');
+    return replyEphemeralLike(message, '> <a:oui:1576531808437145680> Utilisateur retiré du panel.');
   }
 
   if (command === 'bl') {
     if (!hasBlCommandRole(message.member)) {
       return replyEphemeralLike(
         message,
-        "> <:cross:1523326615113961483> Tu n'as pas la permission d'utiliser cette commande.",
+        "> <:no:1576531810408599672> Tu n'as pas la permission d'utiliser cette commande.",
       );
     }
 
@@ -335,7 +335,7 @@ client.on('messageCreate', async (message) => {
     if (!config.BLACKLIST_ROLE_ID) {
       return replyEphemeralLike(
         message,
-        "> <:cross:1523326615113961483> Le rôle blacklist n'est pas configuré (BLACKLIST_ROLE_ID).",
+        "> <:no:1576531810408599672> Le rôle blacklist n'est pas configuré (BLACKLIST_ROLE_ID).",
       );
     }
 
@@ -343,7 +343,7 @@ client.on('messageCreate', async (message) => {
     if (!targetMember) {
       return replyEphemeralLike(
         message,
-        "> <:cross:1523326615113961483> Utilisateur introuvable sur ce serveur.",
+        "> <:no:1576531810408599672> Utilisateur introuvable sur ce serveur.",
       );
     }
 
@@ -359,7 +359,7 @@ client.on('messageCreate', async (message) => {
       console.error('Erreur toggle rôle blacklist :', err);
       return replyEphemeralLike(
         message,
-        "> <:cross:1523326615113961483> Impossible de modifier le rôle (permissions du bot / hiérarchie des rôles).",
+        "> <:no:1576531810408599672> Impossible de modifier le rôle (permissions du bot / hiérarchie des rôles).",
       );
     }
 
@@ -376,8 +376,8 @@ client.on('messageCreate', async (message) => {
     return replyEphemeralLike(
       message,
       alreadyBlacklisted
-        ? `> <a:tick:1523325573680594966> <@${targetId}> n'est plus blacklisté.`
-        : `> <a:tick:1523325573680594966> <@${targetId}> a été blacklist.`,
+        ? `> <a:oui:1576531808437145680> <@${targetId}> n'est plus blacklisté.`
+        : `> <a:oui:1576531808437145680> <@${targetId}> a été blacklist.`,
     );
   }
 
@@ -441,13 +441,13 @@ client.on('interactionCreate', async (interaction) => {
         const logChannel = interaction.guild.channels.cache.get(LOG_CHANNEL_ID);
         if (!panel) {
           return interaction.reply({
-            content: '> <:cross:1523326615113961483> Ce panel est introuvable ou a expiré.',
+            content: '> <:no:1576531810408599672> Ce panel est introuvable ou a expiré.',
             flags: MessageFlags.Ephemeral,
           });
         }
               if (isBlacklisted(interaction.member)) {
               return interaction.reply({
-              content: "> <:cross:1523326615113961483> Tu n'es pas autorisé à effectuer une prise de service car tu as été **blacklist** de ce système. En revanche, tu peux faire appel en envoyant un message privé à <@843009938661048331>.",
+              content: "> <:no:1576531810408599672> Tu n'es pas autorisé à effectuer une prise de service car tu as été **blacklist** de ce système. En revanche, tu peux faire appel en envoyant un message privé à <@843009938661048331>.",
               flags: MessageFlags.Ephemeral,
                 });
               }
@@ -455,7 +455,7 @@ client.on('interactionCreate', async (interaction) => {
         const removed = dataStore.removeUserFromPanel(messageId, interaction.user.id);
         if (!removed) {
           return interaction.reply({
-            content: "> <:cross:1523326615113961483> Tu n'es actuellement dans aucune instance de ce panel.",
+            content: "> <:no:1576531810408599672> Tu n'es actuellement dans aucune instance de ce panel.",
             flags: MessageFlags.Ephemeral,
           });
         }
@@ -478,7 +478,7 @@ client.on('interactionCreate', async (interaction) => {
  
         await refreshPanelMessage(interaction.guild, messageId);
         return interaction.reply({
-          content: '<a:tick:1523325573680594966> Tu as été retiré du panel (fin de service).',
+          content: '<a:oui:1576531808437145680> Tu as été retiré du panel (fin de service).',
           flags: MessageFlags.Ephemeral,
         });
       }
@@ -493,7 +493,7 @@ client.on('interactionCreate', async (interaction) => {
 
       if (isBlacklisted(interaction.member)) {
           return interaction.reply({
-            content: "> <:cross:1523326615113961483> Tu n'es pas autorisé à effectuer une prise de service (rôle blacklist).",
+            content: "> <:no:1576531810408599672> Tu n'es pas autorisé à effectuer une prise de service (rôle blacklist).",
             flags: MessageFlags.Ephemeral,
           });
         }
@@ -512,7 +512,7 @@ client.on('interactionCreate', async (interaction) => {
       const panel = dataStore.getPanel(messageId);
       if (!panel) {
         return interaction.reply({
-          content: '> <:cross:1523326615113961483> Ce panel est introuvable ou a expiré.',
+          content: '> <:no:1576531810408599672> Ce panel est introuvable ou a expiré.',
           flags: MessageFlags.Ephemeral,
         });
       }
@@ -543,7 +543,7 @@ client.on('interactionCreate', async (interaction) => {
       await refreshPanelMessage(interaction.guild, messageId);
  
       return interaction.reply({
-        content: `> <a:tick:1523325573680594966> Prise de service enregistrée : **${gare}** (Instance ${instanceNumber}).`,
+        content: `> <a:oui:1576531808437145680> Prise de service enregistrée : **${gare}** (Instance ${instanceNumber}).`,
         flags: MessageFlags.Ephemeral,
       });
     }
@@ -551,7 +551,7 @@ client.on('interactionCreate', async (interaction) => {
     console.error('Erreur interaction :', err);
     if (interaction.isRepliable() && !interaction.replied && !interaction.deferred) {
       interaction.reply({
-        content: "> <:cross:1523326615113961483> Une erreur est survenue, réessaie plus tard.",
+        content: "> <:no:1576531810408599672> Une erreur est survenue, réessaie plus tard.",
         flags: MessageFlags.Ephemeral,
       }).catch(() => {});
     }
