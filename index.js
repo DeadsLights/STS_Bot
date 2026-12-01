@@ -37,7 +37,7 @@ module = require('./events')(client);
 
 
 const commands = [
-new SlashCommandBuilder() // DELETE ADTER DELETE AFTER DELETE AFTER DELETE AFTER DELETE AFTER DELETE AFTER DELETE 
+new SlashCommandBuilder() // DELETE ADTER DELETE AFTER DELETE AFTER DELETE AFTER DELETE AFTER DELETE AFTER DELETE
         .setName('delete_after')
         .setDescription('Supprimez des messages avant celui que vous souhaitez (disponible pendant 28 jours)')
         .addStringOption(option =>
@@ -129,7 +129,7 @@ if (interaction.commandName === 'delete_after') {
             console.error(error);
 
             await interaction.editReply(
-                "> <:no:1576531810408599672> Je n'arrive pas à supprimer ces messages, ils doivent avoir plus de 28 jour. Sinon, envoi un message à `deadslights`"
+                "> <:no:1576531810408599672> Je n'arrive pas à supprimer ces messages, ils doivent avoir plus de 28 jour. Sinon, envoi un message à <@843009938661048331>."
             );
         }
 
@@ -155,7 +155,7 @@ client.once('clientReady', () => {
     memberCounter.start(client, "1527454550129377350");
 
     sweepExpiredPs();
-    setInterval(sweepExpiredPs, 5 * 60 * 1000); 
+    setInterval(sweepExpiredPs, 5 * 60 * 1000);
 
 
     let index = 0;
@@ -183,7 +183,7 @@ client.once('clientReady', () => {
     setInterval(updatePresence, 1 * 60 * 1000);
 });
 
-          const PS_MAX_DURATION_MS = 3 * 60 * 60 * 1000; 
+          const PS_MAX_DURATION_MS = 3 * 60 * 60 * 1000;
 
           async function sweepExpiredPs() {
             const changedMessageIds = dataStore.pruneExpiredEntries(PS_MAX_DURATION_MS);
@@ -202,7 +202,7 @@ client.once('clientReady', () => {
           }
 
 
- 
+
 function hasAllowedRole(member) {
   if (!member || !config.ALLOWED_ROLE_ID) return false;
   return member.roles.cache.has(config.ALLOWED_ROLE_ID);
@@ -217,34 +217,34 @@ function hasBlCommandRole(member) {
 }
 
 const EPHEMERAL_DELETE_MS = 6000;
- 
+
 
 async function replyEphemeralLike(message, content) {
   const reply = await message.reply({ content }).catch(() => null);
- 
+
   setTimeout(() => {
     if (reply) reply.delete().catch(() => {});
     message.delete().catch(() => {});
   }, EPHEMERAL_DELETE_MS);
- 
+
   return reply;
 }
- 
 
- 
+
+
 async function refreshPanelMessage(guild, messageId) {
   const panel = dataStore.getPanel(messageId);
   if (!panel) return null;
- 
+
   const channel = await guild.channels.fetch(panel.channelId).catch(() => null);
   if (!channel) return null;
- 
+
   const message = await channel.messages.fetch(messageId).catch(() => null);
   if (!message) return null;
- 
+
   const embed = buildPanelEmbed(panel);
   const row = buildPanelButtons(messageId);
- 
+
   await message.edit({ embeds: [embed], components: [row] });
   return message;
 }
@@ -252,10 +252,10 @@ async function refreshPanelMessage(guild, messageId) {
 client.on('messageCreate', async (message) => {
   if (message.author.bot || !message.guild) return;
   if (!message.content.startsWith(config.PREFIX)) return;
- 
+
   const args = message.content.slice(config.PREFIX.length).trim().split(/\s+/);
   const command = args.shift().toLowerCase();
- 
+
 
   if (command === 'embed') {
     if (!hasAllowedRole(message.member)) {
@@ -264,21 +264,21 @@ client.on('messageCreate', async (message) => {
         "> <:no:1576531810408599672> Tu n'as pas la permission d'utiliser cette commande.",
       );
     }
- 
+
 
     const placeholderEmbed = buildPanelEmbed({ instance1: [], instance2: [] });
     const sentMessage = await message.channel.send({ embeds: [placeholderEmbed] });
- 
+
     dataStore.createPanel(sentMessage.id, message.channel.id);
- 
+
     const row = buildPanelButtons(sentMessage.id);
     await sentMessage.edit({ embeds: [placeholderEmbed], components: [row] });
- 
+
 
     message.delete().catch(() => {});
     return;
   }
- 
+
 
   if (command === 'fsm') {
     if (!hasAllowedRole(message.member)) {
@@ -287,17 +287,17 @@ client.on('messageCreate', async (message) => {
         "> <:no:1576531810408599672> Tu n'as pas la permission d'utiliser cette commande.",
       );
     }
- 
+
     const targetUser = message.mentions.users.first();
     const targetId = targetUser ? targetUser.id : args[0];
- 
+
     if (!targetId) {
       return replyEphemeralLike(
         message,
         '> 🔑 Utilisation : `!fsm @utilisateur` ou `!fsm <id>`',
       );
     }
- 
+
     const panelId = dataStore.getLatestPanelIdForChannel(message.channel.id);
     if (!panelId) {
       return replyEphemeralLike(
@@ -305,7 +305,7 @@ client.on('messageCreate', async (message) => {
         "> <:no:1576531810408599672> Aucun panel actif n'a été trouvé dans ce salon.",
       );
     }
- 
+
     const removed = dataStore.removeUserFromPanel(panelId, targetId);
     if (!removed) {
       return replyEphemeralLike(
@@ -313,7 +313,7 @@ client.on('messageCreate', async (message) => {
         "> <:no:1576531810408599672> Cet utilisateur n'était présent dans aucune instance du panel.",
       );
     }
- 
+
     await refreshPanelMessage(message.guild, panelId);
     return replyEphemeralLike(message, '> <a:oui:1576531808437145680> Utilisateur retiré du panel.');
   }
@@ -339,7 +339,7 @@ client.on('messageCreate', async (message) => {
     if (!config.BLACKLIST_ROLE_ID) {
       return replyEphemeralLike(
         message,
-        "> <:no:1576531810408599672> Le rôle blacklist n'est pas configuré (BLACKLIST_ROLE_ID).",
+        "> <:no:1576531810408599672> (BLACKLIST_ROLE_ID) incorrect, contacte <@843009938661048331>.",
       );
     }
 
@@ -363,7 +363,7 @@ client.on('messageCreate', async (message) => {
       console.error('Erreur toggle rôle blacklist :', err);
       return replyEphemeralLike(
         message,
-        "> <:no:1576531810408599672> Impossible de modifier le rôle (permissions du bot / hiérarchie des rôles).",
+        "> <:no:1576531810408599672> Impossible de modifier le rôle, contacte <@843009938661048331> !",
       );
     }
 
@@ -386,18 +386,18 @@ client.on('messageCreate', async (message) => {
   }
 
 });
- 
- 
+
+
 client.on('interactionCreate', async (interaction) => {
   try {
     if (interaction.isButton()) {
       const [action, messageId] = interaction.customId.split(':');
- 
+
       if (action === 'ps_button') {
         const modal = new ModalBuilder()
           .setCustomId(`ps_modal:${messageId}`)
           .setTitle('Prise de service');
- 
+
         const gareInput = new TextInputBuilder()
           .setCustomId('gare_input')
           .setLabel('Gare')
@@ -405,7 +405,7 @@ client.on('interactionCreate', async (interaction) => {
           .setStyle(TextInputStyle.Short)
           .setRequired(true)
           .setMaxLength(100);
- 
+
         const instanceInput = new TextInputBuilder()
           .setCustomId('instance_input')
           .setLabel('Instance (1 ou 2)')
@@ -413,20 +413,20 @@ client.on('interactionCreate', async (interaction) => {
           .setStyle(TextInputStyle.Short)
           .setRequired(true)
           .setMaxLength(1);
- 
+
         modal.addComponents(
           new ActionRowBuilder().addComponents(gareInput),
           new ActionRowBuilder().addComponents(instanceInput),
         );
- 
+
         await interaction.showModal(modal);
         return;
       }
- 
+
       if (action === 'help_button') {
         if (!config.HELP_EMBED) {
           return interaction.reply({
-            content: "> Aucun message d'aide n'est configuré pour le moment.",
+            content: "> Erreur, contacte <@843009938661048331> au plus vite!",
             flags: MessageFlags.Ephemeral,
           });
         }
@@ -455,7 +455,7 @@ client.on('interactionCreate', async (interaction) => {
               flags: MessageFlags.Ephemeral,
                 });
               }
- 
+
         const removed = dataStore.removeUserFromPanel(messageId, interaction.user.id);
         if (!removed) {
           return interaction.reply({
@@ -479,17 +479,17 @@ client.on('interactionCreate', async (interaction) => {
                     embeds: [embed_fs]
                 });
             }
- 
+
         await refreshPanelMessage(interaction.guild, messageId);
         return interaction.reply({
-          content: '<a:oui:1576531808437145680> Tu as été retiré du panel (fin de service).',
+          content: '> <a:oui:1576531808437145680> Tu as été retiré du panel (fin de service).',
           flags: MessageFlags.Ephemeral,
         });
       }
- 
+
       return;
     }
- 
+
     if (interaction.isModalSubmit()) {
       const [action, messageId] = interaction.customId.split(':');
       if (action !== 'ps_modal') return;
@@ -505,14 +505,14 @@ client.on('interactionCreate', async (interaction) => {
       const logChannel = interaction.guild.channels.cache.get(LOG_CHANNEL_ID);
       const gare = interaction.fields.getTextInputValue('gare_input').trim();
       const instanceRaw = interaction.fields.getTextInputValue('instance_input').trim();
- 
+
       if (instanceRaw !== '1' && instanceRaw !== '2') {
         return interaction.reply({
           content: '> 🔢 L\'instance doit être `1` ou `2`. Réessaie via le bouton PS.',
           flags: MessageFlags.Ephemeral,
         });
       }
- 
+
       const panel = dataStore.getPanel(messageId);
       if (!panel) {
         return interaction.reply({
@@ -520,7 +520,7 @@ client.on('interactionCreate', async (interaction) => {
           flags: MessageFlags.Ephemeral,
         });
       }
- 
+
 
       const embed_ps = {
             color: 0xE91E63,
@@ -538,14 +538,14 @@ client.on('interactionCreate', async (interaction) => {
                     embeds: [embed_ps]
                 });
             }
-    
+
 
       const instanceNumber = parseInt(instanceRaw, 10);
       const username = interaction.member?.displayName || interaction.user.username;
- 
+
       dataStore.setUserInPanel(messageId, instanceNumber, interaction.user.id, username, gare);
       await refreshPanelMessage(interaction.guild, messageId);
- 
+
       return interaction.reply({
         content: `> <a:oui:1576531808437145680> Prise de service enregistrée : **${gare}** (Instance ${instanceNumber}).`,
         flags: MessageFlags.Ephemeral,
@@ -561,7 +561,7 @@ client.on('interactionCreate', async (interaction) => {
     }
   }
 });
- 
+
 
 
 
