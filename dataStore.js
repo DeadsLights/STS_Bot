@@ -34,10 +34,23 @@ function getPanel(messageId) {
 }
 
 function createPanel(messageId, channelId) {
-  state.panels[messageId] = { channelId, instance1: [], instance2: [] };
+  state.panels[messageId] = {
+    channelId,
+    instance1: [],
+    instance2: [],
+    maintenanceReason: null,
+  };
   state.channelToLatestPanel[channelId] = messageId;
   saveData(state);
   return state.panels[messageId];
+}
+
+function setMaintenanceReason(messageId, reason) {
+  const panel = state.panels[messageId];
+  if (!panel) return null;
+  panel.maintenanceReason = reason;
+  saveData(state);
+  return panel;
 }
 
 function getLatestPanelIdForChannel(channelId) {
@@ -100,6 +113,7 @@ function pruneExpiredEntries(maxAgeMs) {
 module.exports = {
   getPanel,
   createPanel,
+  setMaintenanceReason,
   getLatestPanelIdForChannel,
   removeUserFromPanel,
   setUserInPanel,
