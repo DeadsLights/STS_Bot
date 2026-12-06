@@ -14,6 +14,14 @@ function formatList(entries) {
 }
 
 function buildPanelEmbed(panel) {
+  if (panel.maintenanceReason != null) {
+    return new EmbedBuilder()
+      .setColor(0xE91E63)
+      .setDescription(
+        `## <:sncf:1523228480542740600> Maintenance\n Le système de **prise de service & fin de service** est actuellement __indisponible__, merci de patienter son retour.\n> ⚠️ ***Ceci n'est pas un bug!***\n\n- Raison : \`${panel.maintenanceReason}\``,
+      );
+  }
+
   return new EmbedBuilder()
     .setColor(0xE91E63)
     .setTitle('Stellwerksim - Panel de prise de service & fin de service')
@@ -34,7 +42,7 @@ function buildPanelEmbed(panel) {
     .setThumbnail(config.THUMBNAIL_URL);
 }
 
-function buildPanelButtons(messageId) {
+function buildPanelButtons(messageId, maintenance = false) {
   const helpUrl = config.GUILD_ID && config.HELP_CHANNEL_ID
     ? `https://discord.com/channels/${config.GUILD_ID}/${config.HELP_CHANNEL_ID}`
     : 'https://discord.com';
@@ -43,15 +51,18 @@ function buildPanelButtons(messageId) {
     new ButtonBuilder()
       .setCustomId(`ps_button:${messageId}`)
       .setLabel('PS')
-      .setStyle(ButtonStyle.Success),
+      .setStyle(ButtonStyle.Success)
+      .setDisabled(maintenance),
     new ButtonBuilder()
       .setCustomId(`fs_button:${messageId}`)
       .setLabel('FS')
-      .setStyle(ButtonStyle.Danger),
+      .setStyle(ButtonStyle.Danger)
+      .setDisabled(maintenance),
     new ButtonBuilder()
       .setCustomId(`help_button:${messageId}`)
       .setLabel("📜 Règles")
-      .setStyle(ButtonStyle.Primary),
+      .setStyle(ButtonStyle.Primary)
+      .setDisabled(maintenance),
   );
 
   return row;
