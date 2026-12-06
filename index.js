@@ -243,9 +243,12 @@ async function refreshPanelMessage(guild, messageId) {
   if (!message) return null;
 
   const embed = buildPanelEmbed(panel);
-  const row = buildPanelButtons(messageId);
+  const row = buildPanelButtons(messageId, panel.maintenanceReason != null);
 
-  await message.edit({ embeds: [embed], components: [row] });
+  await message.edit({
+    embeds: [embed],
+    components: [row],
+  });
   return message;
 }
 
@@ -385,6 +388,35 @@ client.on('messageCreate', async (message) => {
     );
   }
 
+  if (command === 'maintenance') {
+    if (!hasBlCommandRole(message.member)) {
+      return replyEphemeralLike(
+        message,
+        "> <:no:1576531810408599672> Tu n'as pas la permission d'utiliser cette commande.",
+      );
+    }
+
+    const panelId = dataStore.getLatestPanelIdForChannel(message.channel.id);
+    if (!panelId || !dataStore.getPanel(panelId)) {
+      return replyEphemeralLike(
+        message,
+        "> <:no:1576531810408599672> Aucun panel actif n'a été trouvé dans ce salon.",
+      );
+    }
+
+    const reason = args.join(' ').trim() || 'N/A';
+    dataStore.setMaintenanceReason(panelId, reason);
+    const panelMessage = await refreshPanelMessage(message.guild, panelId);
+    if (!panelMessage) {
+      return replyEphemeralLike(
+        message,
+        "> <:no:1576531810408599672> Impossible de mettre le panel en maintenance.",
+      );
+    }
+
+    return replyEphemeralLike(message, '> <a:oui:1576531808437145680> Maintenance activée.');
+  }
+
 });
 
 
@@ -394,6 +426,14 @@ client.on('interactionCreate', async (interaction) => {
       const [action, messageId] = interaction.customId.split(':');
 
       if (action === 'ps_button') {
+        const panel = dataStore.getPanel(messageId);
+        if (panel?.maintenanceReason != null) {
+          return interaction.reply({
+            content: '> <:no:1576531810408599672> Le système est actuellement en maintenance.',
+            flags: MessageFlags.Ephemeral,
+          });
+        }
+
         const modal = new ModalBuilder()
           .setCustomId(`ps_modal:${messageId}`)
           .setTitle('Prise de service');
@@ -446,6 +486,12 @@ client.on('interactionCreate', async (interaction) => {
         if (!panel) {
           return interaction.reply({
             content: '> <:no:1576531810408599672> Ce panel est introuvable ou a expiré.',
+            flags: MessageFlags.Ephemeral,
+          });
+        }
+        if (panel.maintenanceReason != null) {
+          return interaction.reply({
+            content: '> <:no:1576531810408599672> Le système est actuellement en maintenance.',
             flags: MessageFlags.Ephemeral,
           });
         }
@@ -517,6 +563,12 @@ client.on('interactionCreate', async (interaction) => {
       if (!panel) {
         return interaction.reply({
           content: '> <:no:1576531810408599672> Ce panel est introuvable ou a expiré.',
+          flags: MessageFlags.Ephemeral,
+        });
+      }
+      if (panel.maintenanceReason != null) {
+        return interaction.reply({
+          content: '> <:no:1576531810408599672> Le système est actuellement en maintenance.',
           flags: MessageFlags.Ephemeral,
         });
       }
